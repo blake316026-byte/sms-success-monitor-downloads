@@ -2,15 +2,15 @@
 
 [打开下载页面](https://blake316026-byte.github.io/sms-success-monitor-downloads/download/) · [查看最新版本和安装包](https://github.com/blake316026-byte/sms-success-monitor-downloads/releases/latest)
 
-当前版本为 **v0.3.103**。支持 macOS 13 及以上版本（Apple 芯片和 Intel）及 Windows 10 / 11 x64。升级前请先退出客户端，保留本机数据目录。
+当前版本为 **v0.3.104**。支持 macOS 13 及以上版本（Apple 芯片和 Intel）及 Windows 10 / 11 x64。升级前请先退出客户端，保留本机数据目录。
 
 请按系统选择 Mac 或 Windows 安装包，并用同版本的 SHA256SUMS.txt 核对文件。GitHub 自动生成的 Source code 压缩包只包含下载网页和本说明，无法用来安装客户端。
 
 ## 本次更新
 
-在「全平台待处理订单」点「全部平台」可多选。搜索框支持用中文或英文逗号分隔多个平台名、订单号或状态。输入「待处理，待审核」即可同时查看两种状态。
+「全平台待处理订单」的刷新间隔默认 1 秒，最低 1 秒。可自行修改，升级会保留原设置。要使用 1 秒刷新，请勾选「自动刷新」并确认间隔为 1 秒。
 
-美国出款规则 5 新增 TADA/Dragon Treasure。
+各平台查完后分别计时，最多同时查询 12 台。同一平台上次查询完成后才会再次查询。Mac 在内存紧张时会减少并发。实际更新时间还受网络和排队影响。
 
 ## 美国数据情况
 

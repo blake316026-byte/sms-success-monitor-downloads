@@ -71,3 +71,5 @@ main { padding: clamp(1.2rem, 4.5vw, 2rem); }
 @media (max-width: 36rem) {
   .downloads { grid-template-columns: 1fr; }
 }
+
+.checksum { display: block; overflow-wrap: anywhere; font-size: .84rem; color: var(--muted); }

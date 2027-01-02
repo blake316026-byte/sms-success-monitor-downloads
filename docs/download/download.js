@@ -42,6 +42,10 @@
         throw new Error('Invalid release');
       }
 
+      // Keep an older API cache entry from rolling the static links back.
+      const baked = version.textContent.trim();
+      if (/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(baked) &&
+          release.tag_name.localeCompare(baked, 'en', { numeric: true }) < 0) return;
       const assets = platforms.map(platform =>
         findAsset(release, platform.dataset.installer, platform.dataset.suffix)
       );
@@ -53,6 +57,10 @@
         platform.querySelector('[data-download]').href = asset.browser_download_url;
         platform.querySelector('[data-size]').textContent = `${sizeFormat.format(asset.size / 1e6)} MB`;
       });
+      // Do not show a previous package's fallback digest after a new release.
+      if (version.textContent !== release.tag_name) {
+        for (const item of layout.querySelectorAll('.checksum')) item.closest('details').hidden = true;
+      }
       version.textContent = release.tag_name;
       const checksum = findAsset(release, 'SHA256SUMS', '.txt');
       if (checksum) checksumLink.href = checksum.browser_download_url;
